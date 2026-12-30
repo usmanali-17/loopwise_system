@@ -13,7 +13,7 @@ export default async function CheckInPage() {
   return (
     <div className="min-h-dvh bg-mist">
       <header className="on-dark bg-bottle text-white"><div className="mx-auto flex h-16 max-w-xl items-center gap-3 px-4"><Mark /><h1 className="min-w-0 flex-1 truncate font-semibold">{ctx.business.name}</h1>{ctx.permissions.has("overview.view") ? <Link href="/app" className={link}>Dashboard</Link> : <SignOutButton className={link} />}</div></header>
-      <main className="mx-auto max-w-xl px-4 py-5">{branches.length ? <CheckIn branches={branches} canRedeem={ctx.permissions.has("rewards.redeem")} tz={ctx.business.timezone} /> : <Empty title="No branch assigned">Ask your manager to assign you to a branch, then reload this page.</Empty>}</main>
+      <main className="mx-auto max-w-xl px-4 py-5">{branches.length ? <CheckIn business={ctx.business.name} branches={branches} canRedeem={ctx.permissions.has("rewards.redeem")} tz={ctx.business.timezone} /> : <Empty title="No branch assigned">Ask your manager to assign you to a branch, then reload this page.</Empty>}</main>
     </div>
   );
 }

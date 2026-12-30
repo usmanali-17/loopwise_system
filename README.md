@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Loopwise
 
-## Getting Started
+Digital loyalty for local businesses: stamp cards on the customer's phone, verified check-in at the counter, customer segments, campaigns and analytics. One Next.js application and one PostgreSQL database serve four experiences.
 
-First, run the development server:
+| Who | Where |
+|---|---|
+| Public website | `/` |
+| Business owner and managers | `/app` |
+| Counter staff | `/check-in` |
+| Customer | `/e/<program code>` to join, `/card/<token>` for the card. No app, no password |
+| Loopwise administrators | `/admin` |
+
+## Run it locally
+
+Needs Node 22 or newer and Docker.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local          # then fill the three secrets: openssl rand -hex 32
+docker compose up -d                # PostgreSQL 18 on 127.0.0.1:5433
+npm run db:setup                    # migrations, roles, permissions, plans
+npm run db:seed                     # optional sample cafe with 260 customers
+npm run dev                         # http://localhost:3000
+npm run worker                      # second terminal: scheduled campaigns, automations, expiry
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The seed prints its sign-in addresses and password. It refuses to run in production or against a database on another machine. Emails are written to `.data/mail` instead of being sent.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Does |
+|---|---|
+| `npm run typecheck`, `npm run lint` | Static checks |
+| `npm test` | Unit and integration tests. Creates throwaway databases on the local PostgreSQL |
+| `npm run build && npm run test:e2e` | Browser tests against the production build, on port 3100 with their own database. First time: `npx playwright install chromium` |
+| `npm run db:generate` | New migration after editing `src/server/db/schema.ts` |
+| `npm run admin:grant -- someone@example.com` | Makes a registered, confirmed account a platform administrator |
 
-## Learn More
+## Documentation
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Architecture](ARCHITECTURE.md) · [Database](DATABASE.md) · [API](API.md) · [Environment variables](ENVIRONMENT.md) · [Deployment and launch blockers](DEPLOYMENT.md) · [Wallets](WALLET_INTEGRATION.md) · [Security](SECURITY.md)

@@ -72,7 +72,7 @@ export const Pagination = ({ page, size, total, href }: { page: number; size: nu
 );
 export const Notice = ({ tone = "info", children, action }: { tone?: Tone; children: ReactNode; action?: ReactNode }) => <div className={cn("flex flex-wrap items-center justify-between gap-3 rounded-panel px-4 py-3 text-[15px]", TONES[tone])}><div className="min-w-0">{children}</div>{action}</div>;
 export const TextLink = ({ className, ...p }: ComponentProps<typeof Link>) => <Link className={cn("font-medium text-leaf underline-offset-4 hover:underline", className)} {...p} />;
-export const Dl = ({ items }: { items: [ReactNode, ReactNode][] }) => <dl className="grid gap-x-6 gap-y-3 text-[15px] sm:grid-cols-[minmax(8rem,auto)_1fr]">{items.map(([k, v], i) => <div key={i} className="contents"><dt className="text-soft">{k}</dt><dd className="min-w-0 break-words max-sm:mb-1.5">{v}</dd></div>)}</dl>;
+export const Dl = ({ items }: { items: [ReactNode, ReactNode][] }) => <dl className="grid gap-x-6 gap-y-3 text-[15px] sm:grid-cols-[minmax(5rem,auto)_1fr]">{items.map(([k, v], i) => <div key={i} className="contents"><dt className="text-soft">{k}</dt><dd className="min-w-0 break-words max-sm:mb-1.5">{v}</dd></div>)}</dl>;
 export const Tabs = ({ items, current }: { items: { href: string; label: string; key: string }[]; current: string }) => (
   <nav aria-label="Sections" className="mb-6 flex gap-6 overflow-x-auto border-b border-line">
     {items.map((i) => <Link key={i.key} href={i.href} aria-current={i.key === current ? "page" : undefined} className={cn("-mb-px border-b-2 border-transparent py-2.5 font-medium whitespace-nowrap text-soft hover:text-ink", i.key === current && "border-bottle text-ink")}>{i.label}</Link>)}

@@ -150,7 +150,7 @@ export async function exportCustomers(ctx: TenantCtx, f: CustomerFilter) {
   assertFeature(ctx.entitlements, "exports");
   const { rows, total } = await listCustomers(ctx, { ...f, page: 1 }, 50_000);
   const consents = await currentConsents(db(), rows.map((r) => r.id));
-  await audit(db(), { businessId: ctx.businessId, actorUserId: ctx.userId, action: "customers.exported", metadata: { rows: rows.length, total, filter: f }, ipAddress: ctx.ip });
+  await audit(db(), { businessId: ctx.businessId, actorUserId: ctx.userId, action: "customers.exported", metadata: { rows: rows.length, total, filter: { ...f, q: f.q ? "[search]" : undefined } }, ipAddress: ctx.ip });
   return csv([
     ["Name", "Email", "Phone", "Status", "Enrolled (UTC)", "Branch", "Programs", "Visits", "Last visit (UTC)", "Rewards earned", "Rewards redeemed", "Email consent", "SMS consent", "WhatsApp consent"],
     ...rows.map((r) => {

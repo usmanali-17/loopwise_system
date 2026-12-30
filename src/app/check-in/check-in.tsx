@@ -12,7 +12,7 @@ const BRANCH_KEY = "lw-branch";
 type Done = { title: string; detail: string; reward?: string };
 const lost = { ok: false as const, error: "No connection. Nothing was recorded yet. Try again; it will not count twice." };
 
-export function CheckIn({ branches, canRedeem, tz }: { branches: { id: string; name: string }[]; canRedeem: boolean; tz: string }) {
+export function CheckIn({ business, branches, canRedeem, tz }: { business: string; branches: { id: string; name: string }[]; canRedeem: boolean; tz: string }) {
   const [branchId, setBranchId] = useState(branches[0]!.id), [query, setQuery] = useState(""), [scanning, setScanning] = useState(false);
   const [cards, setCards] = useState<CheckinCard[]>([]), [picked, setPicked] = useState<CheckinCard | null>(null), [stamps, setStamps] = useState(1);
   const [error, setError] = useState<string | null>(null), [done, setDone] = useState<Done | null>(null), [pending, start] = useTransition();
@@ -57,7 +57,7 @@ export function CheckIn({ branches, canRedeem, tz }: { branches: { id: string; n
       <p className="text-soft">{plural(picked.visitCount, "visit")}{picked.lastVisitAt ? `, last on ${fmtDate(picked.lastVisitAt, tz)}` : ""}</p>
       {alert}
       {picked.rewards.length > 0 && <ul className="space-y-2">{picked.rewards.map((r) => <li key={r.id} className="flex items-center gap-3 rounded-panel bg-mango-tint p-4"><Gift aria-hidden className="size-6 shrink-0 text-mango-ink" /><div className="min-w-0 flex-1"><p className="font-semibold">{r.title}</p><p className="text-sm text-mango-ink">{r.expiresAt ? `Use by ${fmtDate(r.expiresAt, tz)}` : "Ready to use"}</p></div>{canRedeem && <Button variant="accent" disabled={pending} onClick={() => redeem(r.id)}>Redeem</Button>}</li>)}</ul>}
-      <LoyaltyCard design={picked.design} business={picked.programName} stamps={picked.stamps} required={picked.required} reward={picked.rewardTitle} />
+      <LoyaltyCard design={picked.design} business={business} stamps={picked.stamps} required={picked.required} reward={picked.rewardTitle} />
       {picked.blocker ? <p className="rounded-panel bg-sky-tint px-4 py-3 text-sky-ink">{picked.blocker}</p> : picked.maxStampsPerVisit > 1 && (
         <div className="flex items-center justify-between rounded-panel border border-line bg-paper p-3 pl-4"><span className="font-medium">Stamps to add</span><div className="flex items-center gap-2"><Button variant="outline" aria-label="One less" className="w-11 px-0" disabled={stamps <= 1} onClick={() => setStamps(stamps - 1)}><Minus aria-hidden className="size-4" /></Button><output className="tnum w-8 text-center text-lg font-bold">{stamps}</output><Button variant="outline" aria-label="One more" className="w-11 px-0" disabled={stamps >= picked.maxStampsPerVisit} onClick={() => setStamps(stamps + 1)}><Plus aria-hidden className="size-4" /></Button></div></div>)}
       <div className="fixed inset-x-0 bottom-0 border-t border-line bg-paper p-3"><div className="mx-auto flex max-w-xl gap-2"><Button size="lg" variant="outline" onClick={() => reset()}>Back</Button><Button size="lg" className="flex-1" disabled={pending || !!picked.blocker} onClick={confirm}>{pending ? "Working…" : `Add ${plural(stamps, "stamp")}`}</Button></div></div>
