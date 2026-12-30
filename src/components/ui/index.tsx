@@ -23,7 +23,7 @@ export const Select = ({ className, ...p }: ComponentProps<"select">) => <select
 export const Textarea = ({ className, ...p }: ComponentProps<"textarea">) => <textarea className={cn(inputClass, "h-auto min-h-24 py-2.5", className)} {...p} />;
 
 export const Panel = ({ title, action, children, className, flush }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; flush?: boolean }) => (
-  <section className={cn("rounded-panel border border-line bg-paper", className)}>
+  <section className={cn("min-w-0 rounded-panel border border-line bg-paper", className)}>
     {title && <header className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3"><h2 className="font-semibold">{title}</h2>{action}</header>}
     <div className={flush ? "" : "p-5"}>{children}</div>
   </section>
@@ -57,10 +57,10 @@ export const Empty = ({ title, children, action }: { title: string; children?: R
 );
 /** Scrolls inside itself on narrow screens, so the page never does. */
 export const Table = ({ head, children, caption }: { head: (string | [string, "right"])[]; children: ReactNode; caption?: string }) => (
-  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={caption ?? "Table"}>
+  <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={caption ?? "Table"}>
     <table className="w-full text-left text-[15px]">
       <thead><tr className="border-b border-line text-sm text-soft">{head.map((h, i) => { const [label, right] = Array.isArray(h) ? h : [h]; return <th key={i} scope="col" className={cn("px-5 py-3 font-medium whitespace-nowrap", right && "text-right")}>{label || <span className="sr-only">Actions</span>}</th>; })}</tr></thead>
-      <tbody className="divide-y divide-line [&_td]:px-5 [&_td]:py-3 [&_td]:align-middle">{children}</tbody>
+      <tbody className="divide-y divide-line [&_td]:px-5 [&_td]:py-3 [&_td]:align-middle [&_td:first-child]:min-w-44">{children}</tbody>
     </table>
   </div>
 );

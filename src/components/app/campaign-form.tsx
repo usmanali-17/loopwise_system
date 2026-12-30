@@ -17,13 +17,13 @@ const STARTERS: Record<string, [string, string]> = {
   milestone: ["You are nearly there", "Hi {{customer_name}}, you have {{stamps}} stamps. Only {{stamps_left}} to go for: {{reward}}."], custom: ["", ""],
 };
 export type CampaignValues = MessageValues & { name: string; description: string | null; type: string; offerExpiresOn: string | null };
-const content = (v: MessageValues) => ({ ...v, subject: v.channel === "email" ? v.subject : null, whatsappTemplate: v.channel === "whatsapp" ? v.whatsappTemplate : null, ctaLabel: v.channel === "wallet" ? null : v.ctaLabel, ctaUrl: v.channel === "wallet" ? null : v.ctaUrl });
+const content = (v: MessageValues) => ({ segmentKey: v.segmentKey, branchId: v.branchId, programId: v.programId, channel: v.channel, body: v.body, subject: v.channel === "email" ? v.subject : null, whatsappTemplate: v.channel === "whatsapp" ? v.whatsappTemplate : null, ctaLabel: v.channel === "wallet" ? null : v.ctaLabel, ctaUrl: v.channel === "wallet" ? null : v.ctaUrl });
 
 export function CampaignForm({ id, options, initial }: { id: string | null; options: Options; initial: CampaignValues }) {
   const [v, set] = useMessage(!id && !initial.body ? { ...initial, subject: STARTERS[initial.type]![0], body: STARTERS[initial.type]![1] } : initial);
   const untouched = (body: string) => !body || Object.values(STARTERS).some((s) => s[1] === body);
   return (
-    <Form action={saveCampaign} className="space-y-6" redirectTo={(cid) => `/app/campaigns/${cid}`} build={(f) => ({ id, campaign: { name: f.name, description: f.description, type: f.type, offerExpiresOn: f.offerExpiresOn, ...content(v) } })}>
+    <Form action={saveCampaign} className="space-y-6" redirectTo={(cid) => `/app/campaigns/${cid}`} build={(f) => ({ id, campaign: { ...content(v), name: f.name, description: f.description, type: f.type, offerExpiresOn: f.offerExpiresOn } })}>
       <Panel title="Campaign"><div className="grid gap-5 sm:grid-cols-2">
         <Field label="Name" name="campaign.name" hint="Only your team sees this."><Input name="name" defaultValue={initial.name} autoFocus={!id} /></Field>
         <Field label="Purpose" name="campaign.type"><Select name="type" defaultValue={initial.type} onChange={(e) => { const s = STARTERS[e.target.value]!; if (untouched(v.body)) set({ ...v, subject: s[0], body: s[1] }); }}>{Object.entries(CAMPAIGN_TYPES).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select></Field>
@@ -40,7 +40,7 @@ export function AutomationForm({ id, options, initial }: { id: string | null; op
   const start = (t: string) => { const s = STARTERS[FOR_TRIGGER[t]!]!; return { subject: s[0], body: s[1] }; };
   const [v, set] = useMessage(!id && !initial.body ? { ...initial, ...start(initial.trigger) } : initial), [trigger, setTrigger] = useState(initial.trigger);
   return (
-    <Form action={saveAutomation} className="space-y-6" success="Automation saved" redirectTo={(aid) => `/app/automations/${aid}`} build={(f) => ({ id, automation: { name: f.name, trigger, days: f.days, stamps: f.stamps, delayMinutes: f.delayMinutes, ...content(v) } })}>
+    <Form action={saveAutomation} className="space-y-6" success="Automation saved" redirectTo={(aid) => `/app/automations/${aid}`} build={(f) => ({ id, automation: { ...content(v), name: f.name, trigger, days: f.days, stamps: f.stamps, delayMinutes: f.delayMinutes } })}>
       <Panel title="When it runs"><div className="grid gap-5 sm:grid-cols-2">
         <Field label="Name" name="automation.name"><Input name="name" defaultValue={initial.name} /></Field>
         <Field label="When a customer" name="automation.trigger"><Select value={trigger} onChange={(e) => { const t = e.target.value; setTrigger(t); if (!v.body || Object.values(STARTERS).some((s) => s[1] === v.body)) set({ ...v, ...start(t) }); }}>{Object.entries(AUTOMATION_TRIGGERS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</Select></Field>
