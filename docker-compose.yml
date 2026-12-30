@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: loopwise-postgres
+    environment:
+      POSTGRES_USER: loopwise
+      POSTGRES_PASSWORD: loopwise
+      POSTGRES_DB: loopwise
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["loopwise-pgdata:/var/lib/postgresql"]
+volumes:
+  loopwise-pgdata:
+    name: loopwise-pgdata
