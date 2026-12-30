@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toast";
 import "./globals.css";
 
 const hanken = Hanken_Grotesk({ variable: "--font-hanken", subsets: ["latin", "latin-ext"] });
-const gothic = Special_Gothic_Expanded_One({ variable: "--font-gothic", weight: "400", subsets: ["latin", "latin-ext"] });
+const gothic = Special_Gothic_Expanded_One({ adjustFontFallback: false, variable: "--font-gothic", weight: "400", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),

@@ -1,7 +1,7 @@
 import { eq, sql } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
 import { DEFAULT_DESIGN, DEFAULT_SEGMENT_SETTINGS } from "@/lib/domain";
-import { buildTenantCtx, type TenantCtx } from "@/server/access";
+import { buildTenantCtx, type TenantCtx } from "@/server/tenant";
 import { randomCode, randomToken } from "@/server/crypto";
 import { db, t } from "@/server/db";
 import { confirmVisit, lookupForCheckin } from "@/server/services/loyalty";

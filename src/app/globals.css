@@ -52,3 +52,10 @@
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 @media print { .no-print { display: none !important; } }
+
+/* Journey numbers land like stamps as they scroll into view, where the browser supports it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp-in { animation: stamp linear both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+  }
+}

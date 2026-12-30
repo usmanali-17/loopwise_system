@@ -1,6 +1,6 @@
 import { and, asc, desc, eq, gte, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { normalizePhone } from "@/lib/validation";
-import { assertBranch, assertCan, type TenantCtx } from "../access";
+import { assertBranch, assertCan, type TenantCtx } from "../tenant";
 import { audit } from "../audit";
 import { randomToken, signToken, verifyToken } from "../crypto";
 import { db, t, type Tx } from "../db";

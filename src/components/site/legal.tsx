@@ -1,0 +1,2 @@
+import { Wrap } from "./parts";
+export const Legal = ({ title, updated, sections }: { title: string; updated: string; sections: [string, React.ReactNode][] }) => <Wrap className="py-16 sm:py-24"><div className="mx-auto max-w-2xl"><h1 className="display text-[clamp(2.2rem,5vw,3.75rem)]">{title}</h1><p className="mt-4 text-soft">Last updated {updated}</p>{sections.map(([h, b]) => <section key={h} className="mt-11"><h2 className="text-xl font-bold">{h}</h2><div className="mt-3 space-y-3 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-6">{b}</div></section>)}</div></Wrap>;

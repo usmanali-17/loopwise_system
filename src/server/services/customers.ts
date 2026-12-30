@@ -2,7 +2,7 @@ import { and, asc, desc, eq, isNull, sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import type { Channel } from "@/lib/domain";
 import { normalizePhone, zOptionalDate, zOptionalEmail, zText, zUuid } from "@/lib/validation";
-import { assertCan, type TenantCtx } from "../access";
+import { assertCan, type TenantCtx } from "../tenant";
 import { audit } from "../audit";
 import { db, full, t, type Executor } from "../db";
 import { AppError } from "../errors";

@@ -2,7 +2,7 @@ import { and, count, eq, isNotNull, sql } from "drizzle-orm";
 import { z } from "zod";
 import { CATEGORIES, COUNTRIES, DEFAULT_SEGMENT_SETTINGS, REWARD_TYPES, STAMP_ICONS, type SegmentSettings } from "@/lib/domain";
 import { normalizePhone, zHex, zInt, zOptional, zOptionalEmail, zOptionalUrl, zText } from "@/lib/validation";
-import { assertCan, type TenantCtx } from "../access";
+import { assertCan, type TenantCtx } from "../tenant";
 import { audit } from "../audit";
 import { randomCode } from "../crypto";
 import { db, t } from "../db";

@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_DESIGN, ROLES } from "@/lib/domain";
-import { buildTenantCtx } from "@/server/access";
+import { buildTenantCtx } from "@/server/tenant";
 import { db, t } from "@/server/db";
 import { headline } from "@/server/services/analytics";
 import { parseRange } from "@/server/services/analytics";

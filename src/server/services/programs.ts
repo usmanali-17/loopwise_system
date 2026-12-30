@@ -2,7 +2,7 @@ import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { z } from "zod";
 import { REWARD_TYPES, STAMP_ICONS } from "@/lib/domain";
 import { zBool, zHex, zInt, zOptional, zOptionalInt, zText, zUuid } from "@/lib/validation";
-import { assertCan, assertOwnBranches, type TenantCtx } from "../access";
+import { assertCan, assertOwnBranches, type TenantCtx } from "../tenant";
 import { audit } from "../audit";
 import { randomCode } from "../crypto";
 import { db, full, t, type Tx } from "../db";

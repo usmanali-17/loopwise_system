@@ -1,5 +1,5 @@
 import type { Options } from "@/components/app/message-fields";
-import type { TenantCtx } from "./access";
+import type { TenantCtx } from "./tenant";
 import { channelReady } from "./messaging/providers";
 import { myBranches } from "./services/branches";
 import { programOptions } from "./services/programs";

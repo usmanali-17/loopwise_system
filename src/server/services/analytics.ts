@@ -1,5 +1,5 @@
 import { and, desc, eq, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
-import { assertBranch, assertCan, type TenantCtx } from "../access";
+import { assertBranch, assertCan, type TenantCtx } from "../tenant";
 import { db, t } from "../db";
 import { customerInScope } from "./loyalty";
 import { compileRules } from "./segments";

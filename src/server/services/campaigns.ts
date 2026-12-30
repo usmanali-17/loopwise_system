@@ -2,7 +2,7 @@ import { and, desc, eq, inArray, lte, sql } from "drizzle-orm";
 import { z } from "zod";
 import { AUTOMATION_TRIGGERS, CAMPAIGN_TYPES, CHANNELS, unknownMergeFields, type Channel } from "@/lib/domain";
 import { zOptional, zOptionalDate, zOptionalUrl, zOptionalUuid, zText } from "@/lib/validation";
-import { assertCan, assertOwnBranches, type TenantCtx } from "../access";
+import { assertCan, assertOwnBranches, type TenantCtx } from "../tenant";
 import { audit } from "../audit";
 import { db, full, t } from "../db";
 import { AppError } from "../errors";

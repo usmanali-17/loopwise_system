@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { buildTenantCtx } from "@/server/access";
+import { buildTenantCtx } from "@/server/tenant";
 import { db, t } from "@/server/db";
 import { adjustStamps, cancelReward, confirmVisit, expireRewardsAndStamps, lookupForCheckin, redeemReward, voidVisit } from "@/server/services/loyalty";
 import { addCustomer, addMember, backdate, checkin, ledgerSum, makeBusiness, membership, stamp } from "../helpers";

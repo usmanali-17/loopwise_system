@@ -2,7 +2,7 @@ import { and, asc, eq, isNull, sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import { SEGMENT_FIELDS, SEGMENT_OPS, SYSTEM_SEGMENTS, describeSegment, systemSegmentRules, type CustomerMetrics, type SegmentField, type SegmentRules, type SystemSegment } from "@/lib/domain";
 import { zOptional, zText, zUuid } from "@/lib/validation";
-import { assertCan, type TenantCtx } from "../access";
+import { assertCan, type TenantCtx } from "../tenant";
 import { audit } from "../audit";
 import { db, full, t } from "../db";
 import { AppError } from "../errors";
