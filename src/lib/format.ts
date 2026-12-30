@@ -12,3 +12,4 @@ export const fmtDateTime = (d: Date | string | null | undefined, tz: string) =>
 export const plural = (n: number, one: string, many = `${one}s`) => `${num(n)} ${n === 1 ? one : many}`;
 export const memberCodeDisplay = (c: string) => `${c.slice(0, 5)}-${c.slice(5)}`;
 export const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
+export const withinDays = (d: Date | null | undefined, days: number) => !!d && d.getTime() - Date.now() < days * 86_400_000;

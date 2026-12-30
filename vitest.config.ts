@@ -5,9 +5,10 @@ const alias = { "@": path.resolve("src"), "server-only": path.resolve("tests/emp
 export default defineConfig({
   resolve: { alias },
   test: {
+    maxWorkers: 6,
     projects: [
       { resolve: { alias }, test: { name: "unit", include: ["tests/unit/**/*.test.ts"], setupFiles: ["tests/env.ts"] } },
-      { resolve: { alias }, test: { name: "integration", include: ["tests/integration/**/*.test.ts"], globalSetup: ["tests/global-setup.ts"], setupFiles: ["tests/env.ts", "tests/db-setup.ts"], testTimeout: 20_000, hookTimeout: 30_000, maxWorkers: 6 } },
+      { resolve: { alias }, test: { name: "integration", include: ["tests/integration/**/*.test.ts"], globalSetup: ["tests/global-setup.ts"], setupFiles: ["tests/env.ts", "tests/db-setup.ts"], testTimeout: 20_000, hookTimeout: 30_000 } },
     ],
   },
 });
